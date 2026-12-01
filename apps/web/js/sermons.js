@@ -8,7 +8,8 @@
   "use strict";
 
   const {
-    $, $$, el, api, ai, toast, copyText, describeError, icons, setNotice, renderRich,
+    $, $$, el, iconNode, api, ai, toast, copyText, describeError, icons, setNotice,
+    renderRich,
   } = window.GCA;
 
   const referenceInput = $("[data-reference]");
@@ -149,7 +150,7 @@
       outputEl.textContent = "";
       outputEl.append(
         el("div", { class: "notice notice--quiet", style: "margin-bottom:22px" }, [
-          icons.alert(17),
+          iconNode(icons.alert(17)),
           el("span", {
             text:
               "A drafting scaffold from a machine, not from your church. Every point " +

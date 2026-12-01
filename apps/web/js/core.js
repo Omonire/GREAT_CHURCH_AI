@@ -31,6 +31,14 @@
     return node;
   };
 
+  /* `el` appends string children as text, so icon markup must be turned into
+     a real node before being passed as a child. */
+  const iconNode = (markup) => {
+    const span = document.createElement("span");
+    span.innerHTML = markup;
+    return span.firstElementChild;
+  };
+
   /* Never build HTML from model or user text. Use textContent. */
   const escapeHtml = (value) =>
     String(value ?? "").replace(
@@ -532,7 +540,7 @@
   }
 
   window.GCA = {
-    $, $$, el, escapeHtml, copyText, api, ApiError, ai, toast, setNotice,
+    $, $$, el, iconNode, escapeHtml, copyText, api, ApiError, ai, toast, setNotice,
     describeError, icons, renderRich, initReveal, initAutogrow,
   };
 })();

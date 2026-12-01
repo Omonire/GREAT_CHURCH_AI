@@ -6,7 +6,8 @@
   "use strict";
 
   const {
-    $, $$, el, api, toast, copyText, describeError, icons, setNotice, renderRich,
+    $, $$, el, iconNode, api, toast, copyText, describeError, icons, setNotice,
+    renderRich,
   } = window.GCA;
 
   const bookSelect = $("[data-book]");
@@ -89,7 +90,7 @@
     if (data.warning) {
       passageEl.append(
         el("div", { class: "notice notice--info", style: "margin-top:20px" }, [
-          icons.info(18),
+          iconNode(icons.info(18)),
           el("span", { text: data.warning }),
         ])
       );
@@ -327,7 +328,7 @@
       resultsWrap.append(
         el("div", { class: "panel__body" }, [
           el("div", { class: "notice notice--error" }, [
-            icons.alert(18),
+            iconNode(icons.alert(18)),
             el("span", { text: describeError(error) }),
           ]),
         ])

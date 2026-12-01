@@ -8,7 +8,7 @@
   "use strict";
 
   const {
-    $, $$, el, api, ai, toast, copyText, describeError, icons, setNotice,
+    $, $$, el, iconNode, api, ai, toast, copyText, describeError, icons, setNotice,
   } = window.GCA;
 
   const topicSelect = $("[data-topic]");
@@ -100,14 +100,14 @@
       if (data.source === "ai") {
         outputEl.append(
           el("div", { class: "notice notice--quiet", style: "margin-bottom:20px" }, [
-            icons.alert(17),
+            iconNode(icons.alert(17)),
             el("span", { text: "AI-written. Make it yours before you pray it." }),
           ])
         );
       } else {
         outputEl.append(
           el("div", { class: "notice notice--info", style: "margin-bottom:20px" }, [
-            icons.info(17),
+            iconNode(icons.info(17)),
             el("span", {
               text:
                 "Assembled on the server from fixed text and a real KJV verse. " +
@@ -228,7 +228,7 @@
       aiOutput.textContent = "";
       aiOutput.append(
         el("div", { class: "notice notice--quiet", style: "margin-bottom:20px" }, [
-          icons.alert(17),
+          iconNode(icons.alert(17)),
           el("span", { text: "AI-written. Make it yours before you pray it." }),
         ]),
         el("div", { class: "prayer-text" }, reply)

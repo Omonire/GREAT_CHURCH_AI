@@ -241,6 +241,7 @@
           el("button", {
             class: "icon-btn",
             type: "button",
+            html: `${icons.copy(14)}<span>Copy</span>`,
             onClick: async (event) => {
               if (await copyText(reply)) {
                 const b = event.currentTarget;
@@ -254,11 +255,12 @@
                 toast("Your browser blocked copying. Select the text and copy it manually.");
               }
             },
-          }, [`${icons.copy(14)}<span>Copy</span>`]),
+          }, []),
           el("a", {
             class: "icon-btn",
             href: `/prayer.html?reference=${encodeURIComponent(current.reference)}`,
-          }, [`${icons.spark(14)}<span>Pray about this</span>`])
+            html: `${icons.spark(14)}<span>Pray about this</span>`,
+          }, [])
         ])
       );
     } catch (error) {

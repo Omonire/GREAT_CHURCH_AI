@@ -8,7 +8,8 @@
   "use strict";
 
   const {
-    $, el, api, ai, toast, copyText, describeError, icons, renderRich, setNotice,
+    $, el, iconNode, api, ai, toast, copyText, describeError, icons, renderRich,
+    setNotice,
   } = window.GCA;
 
   const form = $("[data-form]");
@@ -80,12 +81,6 @@
     scrollToEnd();
   };
 
-  const iconNode = (markup) => {
-    const span = document.createElement("span");
-    span.innerHTML = markup;
-    return span.firstElementChild;
-  };
-
   /** Adds an assistant message and returns its body node for streaming text. */
   const addAiMessage = () => {
     hideWelcome();
@@ -133,13 +128,13 @@
             toast("Your browser blocked copying. Select the text and copy it manually.");
           }
         },
-      }, [`${icons.copy(14)}<span>Copy</span>`]),
+      }, [iconNode(icons.copy(14)), el("span", { text: "Copy" })]),
 
       el("button", {
         class: "icon-btn",
         type: "button",
         onClick: () => retryLast(text),
-      }, [`${icons.retry(14)}<span>Ask again</span>`])
+      }, [iconNode(icons.retry(14)), el("span", { text: "Ask again" })])
     );
     scrollToEnd();
   };
@@ -149,7 +144,7 @@
     message.body.textContent = "";
     message.body.append(
       el("div", { class: "notice notice--error" }, [
-        icons.alert(18),
+        iconNode(icons.alert(18)),
         el("div", {}, [
           el("strong", { text: title }),
           el("p", { text: body, style: "margin-top:6px" }),
@@ -163,7 +158,7 @@
           class: "icon-btn",
           type: "button",
           onClick: () => retryLast(title),
-        }, [`${icons.retry(14)}<span>Try again</span>`])
+        }, [iconNode(icons.retry(14)), el("span", { text: "Try again" })])
       );
     }
     scrollToEnd();
@@ -181,7 +176,7 @@
     thread.prepend(
       el("div", { class: "shell shell--narrow", style: "margin-bottom:6px" }, [
         el("div", { class: "notice notice--info" }, [
-          icons.book(18),
+          iconNode(icons.book(18)),
           el("span", { text: `Answering in the context of ${anchorReference}.` }),
         ]),
       ])
@@ -223,7 +218,7 @@
             class: "notice notice--info",
             style: "margin-bottom:14px",
           }, [
-            icons.book(18),
+            iconNode(icons.book(18)),
             el("span", {
               text: `Anchored to ${prepared.scripture.reference} (${prepared.scripture.translation_short}).`,
             }),
