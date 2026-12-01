@@ -278,10 +278,14 @@
   };
 
   /* --- Icons (inline SVG) ----------------------------------------------- */
-  const svg = (paths, size = 20, extra = {}) =>
-    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+  const svg = (paths, size = 20, extra = {}) => {
+    const extraAttrs = Object.entries(extra)
+      .map(([name, value]) => `${name}="${String(value)}"`)
+      .join(" ");
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
       stroke-linecap="round" stroke-linejoin="round" width="${size}" height="${size}"
-      aria-hidden="true" focusable="false" ${extra}>${paths}</svg>`;
+      aria-hidden="true" focusable="false"${extraAttrs ? ` ${extraAttrs}` : ""}>${paths}</svg>`;
+  };
 
   const icons = {
     church: (s) =>
