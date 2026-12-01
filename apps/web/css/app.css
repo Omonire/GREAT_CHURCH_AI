@@ -701,6 +701,64 @@ ol {
   margin-top: 34px;
 }
 
+.hero__ask + .hero__actions {
+  margin-top: 18px;
+}
+
+/* Quick-ask field: submits straight to the chat page. */
+.hero__ask {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 560px;
+  margin-top: 30px;
+  padding: 8px 8px 8px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.hero__ask:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(184, 148, 79, 0.15), var(--shadow);
+}
+
+.hero__ask-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.hero__ask-input:focus {
+  outline: none;
+}
+
+.hero__ask-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.hero__ask .btn {
+  flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .hero__ask {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  .hero__ask .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 .hero__note {
   display: flex;
   align-items: center;

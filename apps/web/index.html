@@ -46,9 +46,6 @@
       <a class="btn btn--primary btn--sm" href="/chat.html">Ask AI</a>
     </nav>
 
-    <div class="header__actions">
-      <a class="btn btn--primary btn--sm" href="/chat.html">Ask Great Church AI</a>
-    </div>
   </div>
 </header>
 
@@ -65,12 +62,27 @@
           and finding words to pray — explained in plain English, with the text itself
           always in view.
         </p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="/chat.html">
-            Ask Great Church AI
+        <form class="hero__ask" action="/chat.html" method="get" role="search">
+          <label class="sr-only" for="hero-ask">Ask a question about Scripture</label>
+          <input
+            class="hero__ask-input"
+            id="hero-ask"
+            type="text"
+            name="q"
+            maxlength="200"
+            required
+            autocomplete="off"
+            placeholder="What does “throne of grace” mean in Hebrews 4?"
+          >
+          <button class="btn btn--primary btn--sm" type="submit">
+            Ask
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M12.5 5l7 7-7 7"/></svg>
-          </a>
+          </button>
+        </form>
+
+        <div class="hero__actions">
           <a class="btn btn--ghost" href="/bible.html">Explore Scripture</a>
+          <a class="btn btn--ghost" href="#how-it-works">How it works</a>
         </div>
         <p class="hero__note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.2 2.9 8.1 7 9.5 4.1-1.4 7-5.3 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -209,7 +221,7 @@
   </section>
 
   <!-- How it works -->
-  <section class="section">
+  <section class="section" id="how-it-works">
     <div class="shell shell--wide">
       <div class="split">
         <div>

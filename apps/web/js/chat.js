@@ -301,6 +301,18 @@
     ask(text);
   };
 
+  /* A question typed on the landing page arrives as ?q=… and is sent straight
+     away, so nobody has to retype what they just wrote. */
+  const initialQuestion = (
+    new URLSearchParams(location.search).get("q") || ""
+  ).trim().slice(0, 4000);
+
+  if (initialQuestion) {
+    input.value = initialQuestion;
+    pushHistory("user", initialQuestion);
+    ask(initialQuestion);
+  }
+
   /* --- Submit ---------------------------------------------------------- */
   form.addEventListener("submit", (event) => {
     event.preventDefault();
