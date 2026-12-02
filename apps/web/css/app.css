@@ -2013,6 +2013,34 @@ ol {
   }
 }
 
+/* --- 3D scroll depth (landing) ------------------------------------------- */
+/* Applied only when home.js adds .stage-3d, so no JS (or reduced motion)
+   leaves the page completely flat and readable. --p is the scroll progress
+   from 0 (still deep in the page) to 1 (settled at its resting place). */
+@media (min-width: 720px) {
+  .stage-3d [data-depth] {
+    --p: 1;
+    --depth: 1;
+    transform: perspective(1200px)
+      translate3d(
+        0,
+        calc((1 - var(--p)) * var(--depth) * 30px),
+        calc((1 - var(--p)) * var(--depth) * -110px)
+      )
+      rotateX(calc((1 - var(--p)) * var(--depth) * 7deg));
+    transform-origin: 50% 100%;
+    opacity: calc(1 - (1 - var(--p)) * 0.3);
+    will-change: transform, opacity;
+  }
+}
+
+@supports not (transform: perspective(1px)) {
+  .stage-3d [data-depth] {
+    transform: none;
+    opacity: 1;
+  }
+}
+
 /* --- Print (notes) -------------------------------------------------------- */
 @media print {
   .header,
